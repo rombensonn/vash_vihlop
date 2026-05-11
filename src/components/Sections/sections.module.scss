@@ -14,12 +14,15 @@
 
 .heroInner {
   @include container;
+  min-width: 0;
   position: relative;
   z-index: 1;
   padding: 76px 0 58px;
 }
 
 .heroContent {
+  width: 100%;
+  min-width: 0;
   max-width: 800px;
 }
 
@@ -27,6 +30,7 @@
   margin: 0;
   font-size: 42px;
   line-height: 1.08;
+  overflow-wrap: break-word;
 }
 
 .heroLead {
@@ -38,6 +42,8 @@
 
 .chips,
 .trustChips {
+  max-width: 100%;
+  min-width: 0;
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
@@ -45,6 +51,8 @@
 }
 
 .chip {
+  max-width: 100%;
+  min-width: 0;
   min-height: 38px;
   display: inline-flex;
   align-items: center;
@@ -55,6 +63,7 @@
   color: #f8fafc;
   font-weight: 400;
   font-size: 14px;
+  white-space: normal;
   transition:
     transform 180ms ease,
     border-color 180ms ease,
@@ -72,6 +81,10 @@
   flex-wrap: wrap;
   gap: 12px;
   margin: 32px 0 0;
+}
+
+.heroActions > * {
+  flex: 0 1 auto;
 }
 
 .microcopy {
@@ -135,6 +148,7 @@
 .contactCard,
 .plainCard {
   @include card;
+  min-width: 0;
   padding: 22px;
   transition:
     transform 180ms ease,
@@ -180,6 +194,7 @@
 
 .darkCard {
   @include dark-panel;
+  min-width: 0;
   border-radius: var(--radius-md);
   padding: 22px;
   transition:
@@ -206,6 +221,7 @@
 
 .priceCard {
   @include card;
+  min-width: 0;
   display: grid;
   gap: 12px;
   padding: 20px;
@@ -250,6 +266,7 @@
 
 .formPanel {
   @include card;
+  min-width: 0;
   padding: 24px;
 }
 
@@ -323,6 +340,7 @@
 }
 
 .workBadge {
+  max-width: 100%;
   min-height: 32px;
   display: inline-flex;
   align-items: center;
@@ -531,6 +549,7 @@
   padding: 18px 20px;
   color: var(--color-text);
   cursor: pointer;
+  line-height: 1.35;
 }
 
 .faqItem summary::after {
@@ -657,19 +676,69 @@
 
 @media (max-width: 640px) {
   .hero {
-    min-height: 660px;
+    min-height: auto;
+    align-items: start;
+    background:
+      linear-gradient(180deg, rgba(17, 20, 24, 0.98) 0%, rgba(17, 20, 24, 0.94) 62%, rgba(17, 20, 24, 0.98) 100%),
+      url('/images/hero-exhaust-placeholder.svg') right -170px top 132px / 560px auto no-repeat;
+  }
+
+  .heroInner {
+    padding: 48px 0 40px;
+  }
+
+  .heroContent {
+    max-width: 100%;
   }
 
   .hero h1 {
-    font-size: 34px;
+    max-width: 11.2em;
+    font-size: 29px;
+    line-height: 1.12;
   }
 
   .heroLead {
-    font-size: 17px;
+    max-width: 100%;
+    margin-top: 18px;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  .chips,
+  .trustChips {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  .chip {
+    justify-content: center;
+    min-height: 34px;
+    padding: 6px 10px;
+    font-size: 13px;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  .chip:nth-child(5) {
+    grid-column: 1 / -1;
   }
 
   .heroActions {
+    gap: 10px;
+    margin-top: 24px;
     flex-direction: column;
+  }
+
+  .heroActions > * {
+    width: 100%;
+  }
+
+  .microcopy {
+    max-width: 100%;
+    font-size: 14px;
+    line-height: 1.5;
   }
 
   .heroStats,
@@ -685,8 +754,177 @@
     grid-template-columns: 1fr;
   }
 
+  .heroStats {
+    gap: 10px;
+    margin-top: 26px;
+  }
+
+  .stat {
+    min-height: auto;
+    display: block;
+    padding: 13px 14px;
+    animation: none;
+  }
+
+  .stat strong {
+    font-size: 24px;
+  }
+
+  .stat span {
+    margin-top: 4px;
+    font-size: 14px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+
+  .painCard,
+  .whyCard,
+  .processCard,
+  .reviewCard,
+  .workCard,
+  .contactCard,
+  .plainCard,
+  .darkCard,
+  .priceCard,
+  .formPanel {
+    padding: 18px;
+  }
+
+  .painCard h3,
+  .whyCard h3,
+  .processCard h3,
+  .reviewCard h3,
+  .workCard h3,
+  .contactCard h3,
+  .plainCard h3 {
+    font-size: 18px;
+  }
+
+  .priceGrid {
+    gap: 12px;
+  }
+
+  .priceCard {
+    gap: 8px;
+  }
+
+  .processCard {
+    padding-top: 54px;
+  }
+
+  .split {
+    gap: 18px;
+  }
+
+  .imageFrame {
+    display: none;
+  }
+
+  .workCardTop {
+    align-items: flex-start;
+  }
+
+  .workBadge {
+    min-height: 30px;
+    white-space: normal;
+  }
+
+  .reviewsShowcase {
+    border-radius: var(--radius-md);
+    padding: 16px;
+  }
+
+  .reviewsRibbon {
+    right: 16px;
+    top: 16px;
+    width: 42%;
+  }
+
+  .faqList {
+    gap: 10px;
+  }
+
+  .faqItem summary {
+    min-height: 54px;
+    padding: 15px 16px;
+    gap: 12px;
+    font-size: 15px;
+  }
+
+  .faqItem summary::after {
+    width: 26px;
+    height: 26px;
+  }
+
+  .faqItem p {
+    padding: 0 16px 16px;
+  }
+
+  .mapBox,
+  .mapFrame {
+    min-height: 330px;
+  }
+
+  .finalCtaBox {
+    gap: 18px;
+    padding: 46px 0;
+  }
+
+  .finalActions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .finalActions > * {
+    width: 100%;
+  }
+
   .finalCta h2 {
     font-size: 28px;
+  }
+
+  .finalCta p {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero h1 {
+    max-width: 10.8em;
+    font-size: 26px;
+  }
+
+  .heroLead {
+    font-size: 15px;
+  }
+
+  .chips,
+  .trustChips {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+
+  .chip {
+    max-width: 100%;
+    min-height: 32px;
+    font-size: 12px;
+  }
+
+  .chip:nth-child(5) {
+    grid-column: auto;
+  }
+
+  .painCard,
+  .whyCard,
+  .processCard,
+  .reviewCard,
+  .workCard,
+  .contactCard,
+  .plainCard,
+  .darkCard,
+  .priceCard,
+  .formPanel {
+    padding: 16px;
   }
 }
 

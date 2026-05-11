@@ -9,6 +9,7 @@
 
 .pageHeroInner {
   @include container;
+  min-width: 0;
   padding: 78px 0 58px;
 }
 
@@ -17,6 +18,7 @@
   margin: 0;
   font-size: 38px;
   line-height: 1.12;
+  overflow-wrap: break-word;
 }
 
 .pageHero p {
@@ -85,15 +87,51 @@
 }
 
 @media (max-width: 760px) {
+  .pageHero {
+    background:
+      linear-gradient(180deg, rgba(17, 20, 24, 0.98), rgba(17, 20, 24, 0.86)),
+      url('/images/repair-placeholder.svg') center / cover no-repeat;
+  }
+
   .pageHeroInner {
-    padding: 58px 0 46px;
+    padding: 48px 0 42px;
   }
 
   .pageHero h1 {
-    font-size: 32px;
+    max-width: 12em;
+    font-size: 29px;
+    line-height: 1.14;
+  }
+
+  .pageHero p {
+    margin-top: 14px;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  .pageActions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 22px;
   }
 
   .twoColumns {
     grid-template-columns: 1fr;
+  }
+
+  .contentBand {
+    padding: 44px 0;
+  }
+
+  .textBlock h2 {
+    font-size: 26px;
+  }
+}
+
+@media (max-width: 380px) {
+  .pageHero h1 {
+    max-width: 11em;
+    font-size: 27px;
   }
 }

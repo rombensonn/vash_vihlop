@@ -37,6 +37,7 @@
 }
 
 .brand {
+  min-width: 0;
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -147,16 +148,18 @@
   left: 0;
   z-index: 950;
   display: none;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  grid-template-columns: 1fr 1fr 1.08fr;
+  gap: 7px;
+  padding: 9px 10px calc(9px + env(safe-area-inset-bottom));
   background: rgba(17, 20, 24, 0.96);
   box-shadow: 0 -12px 36px rgba(0, 0, 0, 0.26);
+  backdrop-filter: blur(14px);
 }
 
 .mobileBar a,
 .mobileBar button {
-  min-height: 50px;
+  min-width: 0;
+  min-height: 48px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -165,6 +168,10 @@
   background: #fff;
   color: var(--color-text);
   font-weight: 400;
+  font-size: 14px;
+  line-height: 1.1;
+  text-align: center;
+  white-space: nowrap;
 }
 
 .mobileBar a:nth-child(2) {
@@ -185,16 +192,19 @@
 
 @media (max-width: 760px) {
   .headerInner {
-    min-height: 62px;
+    min-height: 58px;
+    gap: 10px;
   }
 
   .brand {
-    font-size: 18px;
+    gap: 8px;
+    font-size: 17px;
   }
 
   .brandMark {
-    width: 34px;
-    height: 34px;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
   }
 
   .actions {
@@ -208,5 +218,24 @@
   .footerInner {
     grid-template-columns: 1fr;
     padding-bottom: 20px;
+  }
+}
+
+@media (max-width: 360px) {
+  .brand {
+    font-size: 16px;
+  }
+
+  .mobileBar {
+    gap: 6px;
+    padding-right: 8px;
+    padding-left: 8px;
+  }
+
+  .mobileBar a,
+  .mobileBar button {
+    min-height: 46px;
+    border-radius: 5px;
+    font-size: 13px;
   }
 }
