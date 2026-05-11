@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" role="img" aria-labelledby="title desc">
+  <title id="title">Плейсхолдер ремонта выхлопной системы</title>
+  <desc id="desc">Схема трубы выхлопа с отмеченным местом ремонта.</desc>
+  <rect width="680" height="420" fill="#f3f5f7"/>
+  <path d="M72 280h536" stroke="#d4dae2" stroke-width="16" stroke-linecap="round"/>
+  <path d="M86 208h210c42 0 70 28 70 70v18h168" fill="none" stroke="#192028" stroke-width="34" stroke-linecap="round"/>
+  <path d="M512 296h86" stroke="#f28c28" stroke-width="38" stroke-linecap="round"/>
+  <path d="M304 264l62 62M366 264l-62 62" stroke="#f28c28" stroke-width="8" stroke-linecap="round"/>
+  <rect x="72" y="70" width="220" height="44" rx="8" fill="#192028"/>
+  <text x="94" y="99" fill="#fff" font-family="Arial, sans-serif" font-size="18" font-weight="700">Фото ремонта</text>
+  <text x="72" y="356" fill="#56616e" font-family="Arial, sans-serif" font-size="18">Плейсхолдер: добавьте фото до/после</text>
+</svg>

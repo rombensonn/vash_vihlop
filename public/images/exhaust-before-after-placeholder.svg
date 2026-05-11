@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" role="img" aria-labelledby="title desc">
+  <title id="title">Плейсхолдер до и после ремонта выхлопа</title>
+  <desc id="desc">Две зоны для фотографий до и после ремонта.</desc>
+  <rect width="760" height="420" fill="#eef1f5"/>
+  <rect x="40" y="44" width="320" height="282" rx="18" fill="#ffffff" stroke="#d2d8e0"/>
+  <rect x="400" y="44" width="320" height="282" rx="18" fill="#ffffff" stroke="#d2d8e0"/>
+  <path d="M80 210h210c26 0 44 18 44 44" stroke="#7b8794" stroke-width="24" stroke-linecap="round" fill="none"/>
+  <path d="M442 230h210c26 0 44 18 44 44" stroke="#192028" stroke-width="24" stroke-linecap="round" fill="none"/>
+  <path d="M170 188l42 42M212 188l-42 42" stroke="#c0442f" stroke-width="7" stroke-linecap="round"/>
+  <path d="M532 210h72" stroke="#f28c28" stroke-width="12" stroke-linecap="round"/>
+  <text x="68" y="88" fill="#192028" font-family="Arial, sans-serif" font-size="22" font-weight="700">До</text>
+  <text x="428" y="88" fill="#192028" font-family="Arial, sans-serif" font-size="22" font-weight="700">После</text>
+  <text x="40" y="370" fill="#56616e" font-family="Arial, sans-serif" font-size="18">Плейсхолдер карточки работы: замените на реальные фото</text>
+</svg>

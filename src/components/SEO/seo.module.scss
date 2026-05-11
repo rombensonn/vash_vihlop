@@ -1,0 +1,38 @@
+@use '../../styles/mixins' as *;
+
+.breadcrumbs {
+  background: var(--color-soft);
+  border-bottom: 1px solid rgba(17, 20, 24, 0.08);
+}
+
+.inner {
+  @include container;
+  padding: 14px 0;
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-soft);
+  font-size: 14px;
+}
+
+.list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.list li:not(:last-child)::after {
+  content: "/";
+  color: var(--color-muted);
+}
+
+.list a {
+  color: var(--color-blue);
+  font-weight: 400;
+}

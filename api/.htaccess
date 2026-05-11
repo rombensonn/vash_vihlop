@@ -1,0 +1,10 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^storage/ - [F,L]
+</IfModule>
+
+<FilesMatch "^(config\.php|config\.example\.php|rate-limit\.php|mailer\.php|telegram\.php)$">
+  Require all denied
+</FilesMatch>

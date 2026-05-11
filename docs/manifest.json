@@ -1,0 +1,16 @@
+{
+  "name": "Ваш Выхлоп",
+  "short_name": "Ваш Выхлоп",
+  "description": "Ремонт и тюнинг выхлопных систем в Мытищах.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#111418",
+  "theme_color": "#f28c28",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,670 @@
+@use '../../styles/mixins' as *;
+
+.hero {
+  position: relative;
+  min-height: 680px;
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, rgba(17, 20, 24, 0.94) 0%, rgba(17, 20, 24, 0.74) 58%, rgba(17, 20, 24, 0.48) 100%),
+    url('/images/hero-exhaust-placeholder.svg') center / cover no-repeat;
+  color: var(--color-white);
+}
+
+.heroInner {
+  @include container;
+  position: relative;
+  z-index: 1;
+  padding: 76px 0 58px;
+}
+
+.heroContent {
+  max-width: 800px;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: 42px;
+  line-height: 1.08;
+}
+
+.heroLead {
+  max-width: 720px;
+  margin: 22px 0 0;
+  color: #d7dee7;
+  font-size: 20px;
+}
+
+.chips,
+.trustChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 26px 0 0;
+}
+
+.chip {
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  padding: 7px 12px;
+  background: rgba(255, 255, 255, 0.09);
+  color: #f8fafc;
+  font-weight: 400;
+  font-size: 14px;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.chip:hover {
+  transform: translateY(-2px);
+  border-color: rgba(242, 140, 40, 0.55);
+  background: rgba(242, 140, 40, 0.18);
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 32px 0 0;
+}
+
+.microcopy {
+  max-width: 560px;
+  margin: 14px 0 0;
+  color: #b8c2cc;
+  font-size: 15px;
+}
+
+.heroStats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  max-width: 720px;
+  margin: 44px 0 0;
+}
+
+.stat {
+  @include dark-panel;
+  min-height: 108px;
+  padding: 18px;
+  border-radius: var(--radius-md);
+  animation: softFloat 7s ease-in-out infinite;
+}
+
+.stat strong {
+  display: block;
+  color: var(--color-accent);
+  font-size: 28px;
+  line-height: 1;
+}
+
+.stat span {
+  display: block;
+  margin-top: 8px;
+  color: #dfe4ea;
+}
+
+.grid {
+  display: grid;
+  gap: 18px;
+}
+
+.grid2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.painCard,
+.whyCard,
+.processCard,
+.reviewCard,
+.workCard,
+.contactCard,
+.plainCard {
+  @include card;
+  padding: 22px;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease;
+}
+
+.painCard:hover,
+.whyCard:hover,
+.processCard:hover,
+.reviewCard:hover,
+.workCard:hover,
+.contactCard:hover,
+.plainCard:hover {
+  transform: translateY(-4px);
+  border-color: rgba(242, 140, 40, 0.38);
+  box-shadow: var(--shadow-soft);
+}
+
+.painCard h3,
+.whyCard h3,
+.processCard h3,
+.reviewCard h3,
+.workCard h3,
+.contactCard h3,
+.plainCard h3 {
+  margin: 0 0 10px;
+  font-size: 20px;
+  line-height: 1.25;
+}
+
+.painCard p,
+.whyCard p,
+.processCard p,
+.reviewCard p,
+.workCard p,
+.contactCard p,
+.plainCard p {
+  margin: 0;
+  color: var(--color-text-soft);
+}
+
+.darkCard {
+  @include dark-panel;
+  border-radius: var(--radius-md);
+  padding: 22px;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.darkCard:hover {
+  transform: translateY(-4px);
+  border-color: rgba(242, 140, 40, 0.42);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.28);
+}
+
+.darkCard p {
+  color: #c7d0da;
+}
+
+.priceGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.priceCard {
+  @include card;
+  display: grid;
+  gap: 12px;
+  padding: 20px;
+}
+
+.priceCard strong {
+  color: var(--color-accent-strong);
+  font-size: 20px;
+}
+
+.priceCard a {
+  color: var(--color-blue);
+  font-weight: 400;
+}
+
+.processCard {
+  position: relative;
+  padding-top: 58px;
+}
+
+.stepNumber {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: #111418;
+  font-weight: 400;
+  animation: stepPulse 3.4s ease-in-out infinite;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.formPanel {
+  @include card;
+  padding: 24px;
+}
+
+.formPanel h3 {
+  margin: 0 0 10px;
+  font-size: 24px;
+}
+
+.imageFrame {
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(17, 20, 24, 0.1);
+  background: #fff;
+  box-shadow: var(--shadow-card);
+}
+
+.imageFrame img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.workCard {
+  display: grid;
+  gap: 14px;
+}
+
+.workCard img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  background: var(--color-soft);
+}
+
+.workMeta {
+  display: grid;
+  gap: 8px;
+}
+
+.workMeta p {
+  color: var(--color-text);
+}
+
+.workMeta span {
+  display: block;
+  color: var(--color-muted);
+  font-weight: 400;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+.reviewsStats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.reviewsShowcase {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  background:
+    linear-gradient(135deg, rgba(242, 140, 40, 0.16), rgba(185, 61, 47, 0.12) 38%, rgba(49, 90, 125, 0.2)),
+    #15191f;
+  box-shadow: 0 24px 70px rgba(17, 20, 24, 0.24);
+}
+
+.reviewsShowcase::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(115deg, transparent 0%, rgba(255, 255, 255, 0.24) 45%, transparent 62%);
+  transform: translateX(-120%);
+  animation: reviewSweep 6s ease-in-out infinite;
+}
+
+.reviewsShowcase::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  pointer-events: none;
+  border-radius: calc(var(--radius-lg) - 1px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.reviewsRibbon {
+  position: absolute;
+  right: 24px;
+  top: 24px;
+  width: min(34%, 360px);
+  height: 5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f28c28, #ff4f3a, #45a3ff);
+  box-shadow: 0 0 26px rgba(242, 140, 40, 0.55);
+  animation: ribbonGlow 2.8s ease-in-out infinite;
+}
+
+.reviewsShowcase .reviewsStats {
+  position: relative;
+  z-index: 1;
+}
+
+.reviewsGrid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.reviewsStats .statBox {
+  @include card;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.9);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    filter 180ms ease;
+}
+
+.reviewsStats .statBox::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-red), #45a3ff);
+}
+
+.reviewsStats .statBox:hover {
+  transform: translateY(-5px) scale(1.01);
+  filter: saturate(1.1);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.18);
+}
+
+.statBox strong {
+  display: block;
+  background: linear-gradient(135deg, var(--color-accent), var(--color-red));
+  color: transparent;
+  font-size: 34px;
+  line-height: 1;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.reviewCard {
+  animation: reviewCardIn 420ms ease both;
+}
+
+:global(section#reviews) .reviewCard {
+  position: relative;
+  overflow: hidden;
+  border-color: rgba(255, 255, 255, 0.16);
+  background:
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    linear-gradient(135deg, rgba(242, 140, 40, 0.8), rgba(185, 61, 47, 0.42), rgba(49, 90, 125, 0.62)) border-box;
+  box-shadow: 0 18px 42px rgba(17, 20, 24, 0.14);
+}
+
+:global(section#reviews) .reviewCard::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(120deg, rgba(242, 140, 40, 0.16), transparent 45%, rgba(49, 90, 125, 0.1));
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+:global(section#reviews) .reviewCard:hover::before {
+  opacity: 1;
+}
+
+.faqList {
+  display: grid;
+  gap: 12px;
+}
+
+.faqItem {
+  @include card;
+  padding: 0;
+}
+
+.faqItem summary {
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.faqItem summary::after {
+  content: "+";
+  width: 28px;
+  height: 28px;
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(242, 140, 40, 0.14);
+  color: #8a3a16;
+}
+
+.faqItem[open] summary::after {
+  content: "−";
+}
+
+.faqItem p {
+  margin: 0;
+  padding: 0 20px 20px;
+  color: var(--color-text-soft);
+}
+
+.mapBox {
+  min-height: 390px;
+  overflow: hidden;
+  display: block;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(17, 20, 24, 0.1);
+  background:
+    linear-gradient(0deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.82)),
+    repeating-linear-gradient(90deg, #d9dee6 0 1px, transparent 1px 44px),
+    repeating-linear-gradient(0deg, #d9dee6 0 1px, transparent 1px 44px);
+  color: var(--color-text);
+  text-align: center;
+  box-shadow: var(--shadow-card);
+}
+
+.mapFrame {
+  width: 100%;
+  min-height: 390px;
+  display: block;
+  border: 0;
+}
+
+.mapPin {
+  max-width: 320px;
+  padding: 22px;
+  border-radius: var(--radius-md);
+  background: #fff;
+  box-shadow: var(--shadow-card);
+}
+
+.mapPin strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 20px;
+}
+
+.finalCta {
+  background:
+    linear-gradient(90deg, rgba(17, 20, 24, 0.96), rgba(17, 20, 24, 0.82)),
+    url('/images/welding-placeholder.svg') center / cover no-repeat;
+  color: var(--color-white);
+}
+
+.finalCtaBox {
+  @include container;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 22px;
+  align-items: center;
+  padding: 70px 0;
+}
+
+.finalCta h2 {
+  margin: 0;
+  font-size: 36px;
+  line-height: 1.15;
+}
+
+.finalCta p {
+  max-width: 680px;
+  margin: 14px 0 0;
+  color: #d4dce5;
+  font-size: 18px;
+}
+
+.finalActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+@media (min-width: 900px) {
+  .hero h1 {
+    font-size: 58px;
+  }
+}
+
+@media (max-width: 980px) {
+  .grid4,
+  .grid3,
+  .priceGrid,
+  .reviewsStats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .reviewsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .split,
+  .finalCtaBox {
+    grid-template-columns: 1fr;
+  }
+
+  .finalActions {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    min-height: 660px;
+  }
+
+  .hero h1 {
+    font-size: 34px;
+  }
+
+  .heroLead {
+    font-size: 17px;
+  }
+
+  .heroActions {
+    flex-direction: column;
+  }
+
+  .heroStats,
+  .grid2,
+  .grid3,
+  .grid4,
+  .priceGrid,
+  .reviewsStats {
+    grid-template-columns: 1fr;
+  }
+
+  .reviewsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .finalCta h2 {
+    font-size: 28px;
+  }
+}
+
+@keyframes softFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes stepPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(242, 140, 40, 0.34);
+  }
+
+  50% {
+    box-shadow: 0 0 0 8px rgba(242, 140, 40, 0);
+  }
+}
+
+@keyframes reviewSweep {
+  0%,
+  55% {
+    transform: translateX(-120%);
+  }
+
+  78%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes ribbonGlow {
+  0%,
+  100% {
+    opacity: 0.78;
+    transform: scaleX(0.94);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes reviewCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

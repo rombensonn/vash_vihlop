@@ -1,0 +1,99 @@
+@use '../styles/mixins' as *;
+
+.pageHero {
+  background:
+    linear-gradient(90deg, rgba(17, 20, 24, 0.95), rgba(17, 20, 24, 0.76)),
+    url('/images/repair-placeholder.svg') center / cover no-repeat;
+  color: var(--color-white);
+}
+
+.pageHeroInner {
+  @include container;
+  padding: 78px 0 58px;
+}
+
+.pageHero h1 {
+  max-width: 880px;
+  margin: 0;
+  font-size: 38px;
+  line-height: 1.12;
+}
+
+.pageHero p {
+  max-width: 760px;
+  margin: 18px 0 0;
+  color: #d4dce5;
+  font-size: 19px;
+}
+
+.pageActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.contentBand {
+  padding: 60px 0;
+  background: var(--color-soft);
+}
+
+.contentInner {
+  @include container;
+}
+
+.textBlock {
+  max-width: 880px;
+}
+
+.textBlock h2 {
+  margin: 0 0 16px;
+  font-size: 30px;
+  line-height: 1.2;
+}
+
+.textBlock p,
+.textBlock li {
+  color: var(--color-text-soft);
+}
+
+.textBlock ul {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0 0;
+  padding-left: 22px;
+}
+
+.twoColumns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+}
+
+.seoNote {
+  margin-top: 20px;
+  padding: 18px;
+  border-radius: var(--radius-md);
+  background: #fff7ec;
+  color: #49301c;
+}
+
+@media (min-width: 900px) {
+  .pageHero h1 {
+    font-size: 50px;
+  }
+}
+
+@media (max-width: 760px) {
+  .pageHeroInner {
+    padding: 58px 0 46px;
+  }
+
+  .pageHero h1 {
+    font-size: 32px;
+  }
+
+  .twoColumns {
+    grid-template-columns: 1fr;
+  }
+}

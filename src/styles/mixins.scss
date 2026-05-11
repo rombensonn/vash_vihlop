@@ -1,0 +1,22 @@
+@mixin container {
+  width: min(100% - 32px, var(--container));
+  margin: 0 auto;
+}
+
+@mixin card {
+  border: 1px solid rgba(17, 20, 24, 0.08);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+@mixin focus-ring {
+  outline: none;
+  box-shadow: var(--focus);
+}
+
+@mixin dark-panel {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(17, 20, 24, 0.82);
+  color: var(--color-white);
+}
