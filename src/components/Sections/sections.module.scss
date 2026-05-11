@@ -273,25 +273,94 @@
 }
 
 .workCard {
+  position: relative;
+  overflow: hidden;
   display: grid;
-  gap: 14px;
+  gap: 16px;
+  align-content: start;
+  border-color: transparent;
+  background:
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    linear-gradient(145deg, rgba(242, 140, 40, 0.7), rgba(185, 61, 47, 0.34), rgba(49, 90, 125, 0.44)) border-box;
+  isolation: isolate;
+  animation: workCardRise 460ms ease both;
 }
 
-.workCard img {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  border-radius: var(--radius-sm);
-  object-fit: cover;
-  background: var(--color-soft);
+.workCard::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 18% 0%, rgba(242, 140, 40, 0.18), transparent 34%),
+    radial-gradient(circle at 100% 18%, rgba(49, 90, 125, 0.12), transparent 32%);
+}
+
+.workCard::after {
+  content: "";
+  position: absolute;
+  right: -44px;
+  top: -44px;
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(242, 140, 40, 0.32), rgba(242, 140, 40, 0));
+  pointer-events: none;
+  transition: transform 220ms ease, opacity 220ms ease;
+}
+
+.workCard:hover::after {
+  opacity: 0.9;
+  transform: translate(-8px, 8px) scale(1.08);
+}
+
+.workCardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.workBadge {
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 6px 11px;
+  background: rgba(242, 140, 40, 0.14);
+  color: #8a3a16;
+  font-size: 13px;
+}
+
+.workNumber {
+  color: rgba(17, 20, 24, 0.15);
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1;
 }
 
 .workMeta {
   display: grid;
-  gap: 8px;
+  gap: 12px;
 }
 
 .workMeta p {
+  position: relative;
+  padding-left: 18px;
   color: var(--color-text);
+}
+
+.workMeta p::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 0 0 5px rgba(242, 140, 40, 0.12);
 }
 
 .workMeta span {
@@ -300,6 +369,17 @@
   font-weight: 400;
   font-size: 13px;
   text-transform: uppercase;
+}
+
+.workMeta .workResult {
+  border-radius: var(--radius-sm);
+  padding: 14px 14px 14px 18px;
+  background: rgba(17, 20, 24, 0.05);
+  box-shadow: inset 3px 0 0 var(--color-accent);
+}
+
+.workMeta .workResult::before {
+  display: none;
 }
 
 .reviewsStats {
@@ -661,6 +741,18 @@
   from {
     opacity: 0;
     transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes workCardRise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
   }
 
   to {
